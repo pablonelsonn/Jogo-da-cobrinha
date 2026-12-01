@@ -36,7 +36,7 @@ pygame.init() # Inicia o módulo pygame
 window = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 
 # Configurações da cobra
-cobra_pos = [(POS_INICIAL_X, POS_INICIAL_Y)]
+cobra_pos = [(POS_INICIAL_X, POS_INICIAL_Y), (POS_INICIAL_X + BLOCK_SIZE, POS_INICIAL_Y), (POS_INICIAL_X + 2 * BLOCK_SIZE, POS_INICIAL_Y)] # Lista de posições da cobra
 cobra_surface = pygame.Surface((BLOCK_SIZE, BLOCK_SIZE))
 cobra_surface.fill((54, 60, 74))
 direcao = K_LEFT
@@ -62,31 +62,35 @@ while True:
         if verifica_margens(cobra_pos[0]): # Verifica se a cobra saiu da tela
                  gamer_Over() # Chama a função de game over
 
-
     window.blit(maca_surface, maca_pos) # Desenha a maçã na tela
     # Desenha a cobra na tela e faz ela se mover de acordo com a direção
 
+
     if (colisao(cobra_pos[0], maca_pos)): # Verifica se a cobra colidiu com a maçã
+         cobra_pos.append((-10, -10))
          maca_pos = gera_pos_aleatoria() # Gera uma nova posição aleatória para a maçã
 
     for pos in cobra_pos:
         window.blit(cobra_surface, pos) # Usando o método blit para desenhar a cobra na tela
 
+    for item in range(len(cobra_pos)-1, 0, -1): # Atualiza a posição da cobra
+             cobra_pos[item] = cobra_pos[item-1]
+
     # Atualiza a posição para a direita
-        if direcao == K_RIGHT:
-             cobra_pos[0] = (cobra_pos[0][0] + BLOCK_SIZE, cobra_pos[0][1]) #Movimenta a cobra para a direita
+    if direcao == K_RIGHT:
+            cobra_pos[0] = (cobra_pos[0][0] + BLOCK_SIZE, cobra_pos[0][1]) #Movimenta a cobra para a direita
 
     # Atualiza a posição para a esquerda
-        elif direcao == K_LEFT:
-             cobra_pos[0] = (cobra_pos[0][0] - BLOCK_SIZE, cobra_pos[0][1]) #Movimenta a cobra para a esquerda
+    elif direcao == K_LEFT:
+            cobra_pos[0] = (cobra_pos[0][0] - BLOCK_SIZE, cobra_pos[0][1]) #Movimenta a cobra para a esquerda
    
     # Atualiza a posição para cima
-        elif direcao == K_UP:
-             cobra_pos[0] = (cobra_pos[0][0], cobra_pos[0][1] - BLOCK_SIZE) #Movimenta a cobra para cima
+    elif direcao == K_UP:
+            cobra_pos[0] = (cobra_pos[0][0], cobra_pos[0][1] - BLOCK_SIZE) #Movimenta a cobra para cima
 
     # Atualiza a posição para baixo
-        elif direcao == K_DOWN:
-            cobra_pos[0] = (cobra_pos[0][0], cobra_pos[0][1] + BLOCK_SIZE) #Movimenta a cobra para baixo
+    elif direcao == K_DOWN:
+        cobra_pos[0] = (cobra_pos[0][0], cobra_pos[0][1] + BLOCK_SIZE) #Movimenta a cobra para baixo
 
     #cobra_pos[0] = cobra_pos[0][0] + BLOCK_SIZE, cobra_pos[0][1] #Movimenta a cobra para a direita
     #cobra_pos[0] = cobra_pos[0][0] - BLOCK_SIZE, cobra_pos[0][1] #Movimenta a cobra para a esqueda

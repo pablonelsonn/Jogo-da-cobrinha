@@ -57,14 +57,22 @@ while True:
 
         elif evento.type == pygame.KEYDOWN:
             if evento.key in [K_UP, K_DOWN, K_LEFT, K_RIGHT]:
-                direcao = evento.key
+                if evento.key == K_UP and direcao == K_DOWN:
+                     continue
+                elif evento.key == K_DOWN and direcao == K_UP:
+                     continue
+                elif evento.key == K_LEFT and direcao == K_RIGHT:
+                     continue
+                elif evento.key == K_RIGHT and direcao == K_LEFT:
+                     continue
+                else:
+                    direcao = evento.key
 
         if verifica_margens(cobra_pos[0]): # Verifica se a cobra saiu da tela
                  gamer_Over() # Chama a função de game over
 
     window.blit(maca_surface, maca_pos) # Desenha a maçã na tela
     # Desenha a cobra na tela e faz ela se mover de acordo com a direção
-
 
     if (colisao(cobra_pos[0], maca_pos)): # Verifica se a cobra colidiu com a maçã
          cobra_pos.append((-10, -10))
@@ -74,6 +82,8 @@ while True:
         window.blit(cobra_surface, pos) # Usando o método blit para desenhar a cobra na tela
 
     for item in range(len(cobra_pos)-1, 0, -1): # Atualiza a posição da cobra
+        if colisao(cobra_pos[0], cobra_pos[item]):
+             gamer_Over() # Chama a função de game over
              cobra_pos[item] = cobra_pos[item-1]
 
     # Atualiza a posição para a direita

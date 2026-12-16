@@ -41,6 +41,10 @@ cobra_surface = pygame.Surface((BLOCK_SIZE, BLOCK_SIZE))
 cobra_surface.fill((54, 60, 74))
 direcao = K_LEFT
 
+obstaculo_pos = []
+obstaculo_surface = pygame.Surface((BLOCK_SIZE, BLOCK_SIZE))
+obstaculo_surface.fill((0, 0, 0))
+
 maca_surface = pygame.Surface((BLOCK_SIZE, BLOCK_SIZE))
 maca_surface.fill((255, 0, 0))
 maca_pos = gera_pos_aleatoria() # Gera uma posição aleatória para a maçã
@@ -72,11 +76,17 @@ while True:
                  gamer_Over() # Chama a função de game over
 
     window.blit(maca_surface, maca_pos) # Desenha a maçã na tela
-    # Desenha a cobra na tela e faz ela se mover de acordo com a direção
+    # Desenha a cobra na tela e faz ela se mover de acordo com a direção 
 
     if (colisao(cobra_pos[0], maca_pos)): # Verifica se a cobra colidiu com a maçã
          cobra_pos.append((-10, -10))
          maca_pos = gera_pos_aleatoria() # Gera uma nova posição aleatória para a maçã
+         obstaculo_pos.append(gera_pos_aleatoria()) # Gera uma nova posição aleatória para o obstáculo
+
+    for pos in obstaculo_pos:
+        if colisao(cobra_pos[0], pos): # Verifica se a cobra colidiu com algum obstáculo
+             gamer_Over() # Chama a função de game over
+        window.blit(obstaculo_surface, pos) # Desenha os obstáculos na tela
 
     for pos in cobra_pos:
         window.blit(cobra_surface, pos) # Usando o método blit para desenhar a cobra na tela
@@ -84,7 +94,7 @@ while True:
     for item in range(len(cobra_pos)-1, 0, -1): # Atualiza a posição da cobra
         if colisao(cobra_pos[0], cobra_pos[item]):
              gamer_Over() # Chama a função de game over
-             cobra_pos[item] = cobra_pos[item-1]
+        cobra_pos[item] = cobra_pos[item-1]# Atualiza a posição da cobra para a posição do bloco anterior
 
     # Atualiza a posição para a direita
     if direcao == K_RIGHT:
